@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year Madhu ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+html,body{scroll-behavior:smooth;}
+body{overflow-x:hidden;background:linear-gradient(135deg,#ff9a9e,#ffc0cb);}
+
+/* FULL PAGE SECTIONS */
+section{width:100%;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;color:white;position:relative;}
+
+/* TEXT & BADGES */
+h1{font-size:2.5rem;text-shadow:0 0 20px #ff69b4,0 0 50px #ff1493;margin-bottom:15px;}
+h2{font-size:2.2rem;color:#fff;text-shadow:2px 2px 8px #ff69b4;animation:luxuryText 4s ease-in-out infinite alternate;margin-bottom:20px;}
+p{font-size:1.1rem;line-height:1.6;margin-top:15px;}
+
+/* BADGE */
+.badge{margin-top:15px;padding:10px 20px;border-radius:30px;background:rgba(255,255,255,0.18);backdrop-filter:blur(10px);box-shadow:0 0 20px #ff69b4;animation:float 3s infinite;}
+
+/* PHOTOS */
+#page1 img{width:200px;border-radius:20px;box-shadow:0 0 30px #ff69b4,0 0 60px #ff1493;animation:glowHeart 3s infinite alternate;margin-top:15px;}
+.photo-row{display:flex;justify-content:center;gap:15px;margin-top:15px;}
+.photo-row img{width:35%;border-radius:15px;box-shadow:0 0 15px rgba(255,255,255,0.45);transition:transform 0.5s;}
+.photo-row img:hover{transform:scale(1.05);}
+.three-photo-row{display:flex;justify-content:center;gap:10px;margin-top:15px;}
+.three-photo-row img{width:28%;border-radius:15px;box-shadow:0 0 15px rgba(255,255,255,0.45);transition:transform 0.5s;}
+.three-photo-row img:hover{transform:scale(1.05);}
+
+/* ANIMATIONS */
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes luxuryText{0%{letter-spacing:2px;color:#fff;}50%{letter-spacing:8px;color:#ffeb3b;}100%{letter-spacing:2px;color:#fff;}}
+@keyframes fall{from{top:-10%;}to{top:110%;}}
+@keyframes glowHeart{0%{box-shadow:0 0 20px #ff69b4,0 0 40px #ff1493;}50%{box-shadow:0 0 40px #ff69b4,0 0 80px #ff1493;}100%{box-shadow:0 0 20px #ff69b4,0 0 40px #ff1493;}}
+
+/* HEARTS */
+.heart{position:absolute;color:red;font-size:18px;animation:fall 6s linear infinite;}
+
+/* FIREWORK */
+canvas{position:fixed;inset:0;pointer-events:none;}
+
+/* CONFETTI */
+.confetti{position:fixed;width:6px;height:6px;background:yellow;animation:confetti-fall 3s linear infinite;}
+@keyframes confetti-fall{0%{transform:translateY(0) rotate(0deg);}100%{transform:translateY(100vh) rotate(360deg);}}
+</style>
+</head>
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="music.mp3">
+</audio>
+
+<!-- FIREWORKS -->
+<canvas id="fireworks"></canvas>
+
+<!-- PAGE 1 -->
+<section id="page1">
+  <h1 id="typing"></h1>
+  <p>To someone very special 💖</p>
+  <img src="photo1.jpg" alt="Madhu Photo">
+  <div class="badge">Madhu ❤️<br>Forever in my heart ✨</div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2">
+  <h1>Madhu ✨</h1>
+  <div class="photo-row">
+    <img src="photo2.jpg" alt="Photo2">
+    <img src="photo3.jpg" alt="Photo3">
+  </div>
+  <p>"Roses are red, skies are blue,<br>
+  Happy New Year, Madhu, just for you!"</p>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3">
+  <h1>Madhu 😍</h1>
+  <div class="three-photo-row">
+    <img src="photo4.jpg" alt="Photo4">
+    <img src="photo5.jpg" alt="Photo5">
+    <img src="photo6.jpg" alt="Photo6">
+  </div>
+  <p>"Cheers to laughter, joy, and fun,<br>
+  Happy New Year to you, my number one!"</p>
+</section>
+
+<!-- PAGE 4 -->
+<section id="page4">
+  <h2>Thank You for Being My Friend ❤️</h2>
+  <p>Your friendship makes every moment brighter 💖</p>
+</section>
+
+<script>
+/* MUSIC AUTO PLAY */
+const music = document.getElementById("music");
+let played = false;
+document.addEventListener("click",()=>{ if(!played){ music.play(); played=true; } });
+
+/* TYPING EFFECT */
+const text="Happy New Year Madhu ❤️";
+const typing = document.getElementById("typing");
+let i=0;
+function type(){
+  if(i<text.length){
+    typing.innerHTML+=text[i];
+    i++;
+    setTimeout(type,120);
+  }
+}
+type();
+
+/* FLOATING HEARTS ON PAGE 1 */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*70+15+"%";
+  h.style.top=Math.random()*50+25+"%";
+  document.getElementById("page1").appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},400);
+
+/* FIREWORKS */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;canvas.height=innerHeight;
+let parts=[];
+setInterval(()=>{
+  for(let i=0;i<40;i++){
+    parts.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height/2,dx:(Math.random()-0.5)*4,dy:(Math.random()-0.5)*4,life:80});
+  }
+},2200);
+function anim(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  parts.forEach((p,i)=>{
+    p.x+=p.dx;p.y+=p.dy;p.life--;
+    ctx.fillRect(p.x,p.y,3,3);
+    if(p.life<=0) parts.splice(i,1);
+  });
+  requestAnimationFrame(anim);
+}
+anim();
+
+/* CONFETTI */
+setInterval(()=>{
+  const c=document.createElement("div");
+  c.className="confetti";
+  c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+  c.style.left=Math.random()*100+"vw";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),3000);
+},200);
+</script>
+
+</body>
+</html>
